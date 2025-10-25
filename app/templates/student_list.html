@@ -1,0 +1,50 @@
+
+        <h1>Student List</h1>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="msg {% if message.tags == 'error' %}error{% endif %}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="get">
+            <input type="text" name="q" placeholder="Search by name or course" value="{{ query }}">
+            <button type="submit">Search</button>
+            <a href="{% url 'student_list' %}">Reset</a>
+           
+         <br> <br>
+            <a href="{% url 'add_student' %}">+ Add Student</a>
+            <br> <br>
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>Course</th>
+                <th>Actions</th>
+            </tr>
+
+            {% if students %}
+                {% for s in students %}
+                <tr>
+                    <td>{{ s.id }}</td>
+                    <td>{{ s.name }}</td>
+                    <td>{{ s.email }}</td>
+                    <td>{{ s.age }}</td>
+                    <td>{{ s.course }}</td>
+                    <td>
+                        <a href="{% url 'update_student' s.id %}">Edit</a>
+                        <a href="{% url 'delete_student' s.id %}">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="6">No students found!</td>
+                </tr>
+            {% endif %}
+        </table>
+            </form>
+    
+ 
